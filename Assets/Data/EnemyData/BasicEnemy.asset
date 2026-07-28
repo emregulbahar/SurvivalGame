@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4cc9a2973026144a8b714fa1bd3a011, type: 3}
+  m_Name: BasicEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalGame.Enemies.EnemyData
+  enemyName: Enemy
+  sprite: {fileID: 596194537335217721, guid: 2400b709d3416eb44b5c1b889aa70217, type: 3}
+  moveSpeed: 2
+  maxHealth: 20
+  contactDamage: 10
+  damageInterval: 1
+  xpPickupPrefab: {fileID: 4364776648513797059, guid: 4844c1c0545dd284c9f43a9bb96e093f, type: 3}
+  xpReward: 5

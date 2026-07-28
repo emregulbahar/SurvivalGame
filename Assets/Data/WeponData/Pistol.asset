@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcbff0366f5ce064bac73981a3777fda, type: 3}
+  m_Name: Pistol
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalGame.Combat.WeaponData
+  weaponName: Weapon
+  rotationSheet: {fileID: 2800000, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  rotationFrames:
+  - {fileID: -855298285791758126, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: 9180251791023625898, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: -549789443665989942, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: -5167413608083449488, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: -8408763834710030297, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: 1144234645273286238, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: 4141612904334516676, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: -5589664403440696418, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  - {fileID: 992728304312703659, guid: 65c1d0e61ae83794ab17a7372fbdda96, type: 3}
+  projectilePrefab: {fileID: -7322514580974822437, guid: e93618c1cf67ec64e8b0a4e8bc0b0ae3, type: 3}
+  fireRate: 2
+  range: 5
+  damage: 10
+  projectileSpeed: 12
