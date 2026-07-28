@@ -29,8 +29,12 @@ namespace SurvivalGame.Enemies
         private SpriteRenderer spriteRenderer;
         private Animator animator;
         private Collider2D col;
+        private EnemyHealthBar healthBar;
         private Transform player;
         private int currentHealth;
+        private int effectiveMaxHealth;
+        private int effectiveContactDamage;
+        private int effectiveXpReward;
         private float nextContactDamageTime;
         private bool isDead;
 
@@ -40,12 +44,16 @@ namespace SurvivalGame.Enemies
             spriteRenderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
             col = GetComponent<Collider2D>();
+            healthBar = GetComponentInChildren<EnemyHealthBar>(true);
             rb.gravityScale = 0f;
             rb.freezeRotation = true;
 
             if (data != null)
             {
                 currentHealth = data.maxHealth;
+                effectiveMaxHealth = data.maxHealth;
+                effectiveContactDamage = data.contactDamage;
+                effectiveXpReward = data.xpReward;
                 if (data.sprite != null)
                     spriteRenderer.sprite = data.sprite;
             }
@@ -70,12 +78,26 @@ namespace SurvivalGame.Enemies
             animator.SetBool(FacingUpHash, direction.y > 0f);
         }
 
+        /// <summary>EnemySpawner tarafından spawn edildikten hemen sonra çağrılır (WaveManager'a göre).</summary>
+        public void ApplyDifficultyMultiplier(float multiplier)
+        {
+            if (data == null)
+                return;
+
+            currentHealth = Mathf.RoundToInt(data.maxHealth * multiplier);
+            effectiveMaxHealth = currentHealth;
+            effectiveContactDamage = Mathf.RoundToInt(data.contactDamage * multiplier);
+            effectiveXpReward = Mathf.RoundToInt(data.xpReward * multiplier);
+        }
+
         public void TakeDamage(int amount)
         {
             if (isDead)
                 return;
 
             currentHealth -= amount;
+            healthBar?.SetHealth(effectiveMaxHealth > 0 ? (float)currentHealth / effectiveMaxHealth : 0f);
+
             if (currentHealth <= 0)
                 Die();
         }
@@ -86,11 +108,12 @@ namespace SurvivalGame.Enemies
             rb.linearVelocity = Vector2.zero;
             col.enabled = false;
             animator.SetTrigger(DeadHash);
+            healthBar?.Hide();
 
             if (data != null && data.xpPickupPrefab != null)
             {
                 XpPickup pickup = Instantiate(data.xpPickupPrefab, transform.position, Quaternion.identity);
-                pickup.Configure(data.xpReward);
+                pickup.Configure(effectiveXpReward);
             }
 
             Destroy(gameObject, deathAnimDuration);
@@ -103,7 +126,7 @@ namespace SurvivalGame.Enemies
 
             if (collision.collider.CompareTag("Player") && collision.collider.TryGetComponent(out IDamageable damageable))
             {
-                damageable.TakeDamage(data.contactDamage);
+                damageable.TakeDamage(effectiveContactDamage);
                 nextContactDamageTime = Time.time + data.damageInterval;
             }
         }

@@ -20,8 +20,13 @@ namespace SurvivalGame.UI
             if (nameText != null)
                 nameText.text = data.weaponName;
 
-            if (icon != null && data.rotationFrames != null && data.rotationFrames.Length > 0)
-                icon.sprite = data.rotationFrames[data.rotationFrames.Length / 2];
+            if (icon != null)
+            {
+                if (data.icon != null)
+                    icon.sprite = data.icon;
+                else if (data.rotationFrames != null && data.rotationFrames.Length > 0)
+                    icon.sprite = data.rotationFrames[data.rotationFrames.Length / 2]; // icon atanmamışsa yedek
+            }
 
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => onChosen());

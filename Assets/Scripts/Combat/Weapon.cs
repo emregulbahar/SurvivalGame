@@ -26,8 +26,7 @@ namespace SurvivalGame.Combat
             enemyLayer = enemies;
             bulletIgnoreLayers = ignoreLayers;
 
-            // Sabit slot pozisyonu: bir kere hesaplanır, bir daha değişmez.
-            transform.localPosition = Quaternion.Euler(0f, 0f, slotAngle) * Vector3.up * radius;
+            SetSlot(slotAngle, radius);
 
             visual = gameObject.AddComponent<SpriteRenderer>();
             visual.sortingOrder = 5; // karakterin üstünde görünsün
@@ -43,6 +42,12 @@ namespace SurvivalGame.Combat
                 Debug.LogWarning($"Weapon '{data.weaponName}': Rotation Frames boş, silah dönmeyecek.", this);
 
             Debug.Log($"Weapon '{data.weaponName}' oluşturuldu. Range={data.range}, EnemyLayer={enemyLayer.value}", this);
+        }
+
+        /// <summary>WeaponManager, silah sayısı değiştikçe tüm silahları yeniden dengeli dağıtmak için çağırır.</summary>
+        public void SetSlot(float slotAngle, float radius)
+        {
+            transform.localPosition = Quaternion.Euler(0f, 0f, slotAngle) * Vector3.up * radius;
         }
 
         private void Update()
@@ -121,9 +126,16 @@ namespace SurvivalGame.Combat
 
             Vector2 direction = ((Vector2)target.position - (Vector2)transform.position).normalized;
             Quaternion rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+            Vector3 muzzlePosition = transform.position + (Vector3)(direction * data.muzzleOffset);
 
-            Projectile bullet = Instantiate(data.projectilePrefab, transform.position, rotation);
+            Projectile bullet = Instantiate(data.projectilePrefab, muzzlePosition, rotation);
             bullet.Configure(data.damage, data.projectileSpeed, bulletIgnoreLayers);
+
+            if (data.fireEffectPrefab != null)
+                Instantiate(data.fireEffectPrefab, muzzlePosition, rotation, transform); // silahın çocuğu: onunla birlikte hareket eder
+
+            if (data.fireSound != null)
+                AudioSource.PlayClipAtPoint(data.fireSound, muzzlePosition, data.fireVolume);
         }
     }
 }

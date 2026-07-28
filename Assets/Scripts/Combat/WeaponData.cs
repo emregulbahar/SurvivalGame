@@ -16,6 +16,8 @@ namespace SurvivalGame.Combat
     {
         [Header("Genel")]
         public string weaponName = "Weapon";
+        [Tooltip("Level-up seçim ekranındaki kartta gösterilecek ikon")]
+        public Sprite icon;
 
         [Header("Görsel (9 karelik dönme sprite sheet)")]
         [Tooltip("Assets/Sprites/Weapons içindeki silah PNG'si (örn. 1.png)")]
@@ -31,6 +33,18 @@ namespace SurvivalGame.Combat
         public float range = 6f;
         public int damage = 10;
         public float projectileSpeed = 12f;
+        [Tooltip("Silahın merkezinden namlu ucuna kadar mesafe — mermi/efekt buradan çıkar")]
+        public float muzzleOffset = 0.3f;
+
+        [Header("Efekt")]
+        [Tooltip("Ateş edince namlu ucunda beliren görsel efekt prefabı (namlu alevi vb.)")]
+        public GameObject fireEffectPrefab;
+
+        [Header("Ses (opsiyonel)")]
+        [Tooltip("Ateş edince çalacak ses")]
+        public AudioClip fireSound;
+        [Range(0f, 1f)]
+        public float fireVolume = 1f;
 
 #if UNITY_EDITOR
         [ContextMenu("Kareleri Sprite Sheet'ten Yükle")]

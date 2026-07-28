@@ -52,13 +52,25 @@ namespace SurvivalGame.Player
             var slotObject = new GameObject($"Weapon_{data.weaponName}");
             slotObject.transform.SetParent(transform, worldPositionStays: false);
 
-            // Silahları karakterin etrafına eşit aralıklarla, sabit noktalara yerleştir.
-            float slotAngle = 360f / maxSlots * activeWeapons.Count;
-
             Weapon weapon = slotObject.AddComponent<Weapon>();
-            weapon.Initialize(data, enemyLayer, bulletIgnoreLayers, slotAngle, slotRadius);
+            weapon.Initialize(data, enemyLayer, bulletIgnoreLayers, 0f, slotRadius);
             activeWeapons.Add(weapon);
+
+            RepositionAllWeapons();
             return true;
+        }
+
+        /// <summary>
+        /// Silahları o anki silah sayısına göre çember üzerine eşit aralıklarla dağıtır
+        /// (maxSlots'a göre değil — az silahla hepsi tek bir yöne yığılmasın diye).
+        /// </summary>
+        private void RepositionAllWeapons()
+        {
+            for (int i = 0; i < activeWeapons.Count; i++)
+            {
+                float slotAngle = 360f / activeWeapons.Count * i;
+                activeWeapons[i].SetSlot(slotAngle, slotRadius);
+            }
         }
     }
 }

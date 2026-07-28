@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Sniper
   m_EditorClassIdentifier: Assembly-CSharp::SurvivalGame.Combat.WeaponData
   weaponName: Weapon
+  icon: {fileID: 2690274267995810836, guid: 0fa1f9c25ffab754592e36943ac942df, type: 3}
   rotationSheet: {fileID: 2800000, guid: d66053ad1e71a4f498076e26901a0187, type: 3}
   rotationFrames:
   - {fileID: 6937817954938267909, guid: d66053ad1e71a4f498076e26901a0187, type: 3}
@@ -26,6 +27,10 @@ MonoBehaviour:
   - {fileID: -779157609879621035, guid: d66053ad1e71a4f498076e26901a0187, type: 3}
   projectilePrefab: {fileID: -7322514580974822437, guid: 9f1402cdfdfc76a488ca1675d0157644, type: 3}
   fireRate: 1
-  range: 8
+  range: 6
   damage: 10
-  projectileSpeed: 12
+  projectileSpeed: 7
+  muzzleOffset: 3.5
+  fireEffectPrefab: {fileID: 5813015563711799317, guid: ea88d1ffe22edd94698dc3aa32f24c15, type: 3}
+  fireSound: {fileID: 0}
+  fireVolume: 1

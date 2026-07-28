@@ -9,8 +9,10 @@ namespace SurvivalGame.Player
     /// </summary>
     public class PlayerLevel : MonoBehaviour
     {
-        [SerializeField] private int baseXpToLevel = 10;
-        [SerializeField] private float xpGrowthPerLevel = 1.25f;
+        [Tooltip("1. seviyeden 2.ye çıkmak için gereken XP")]
+        [SerializeField] private int baseXpToLevel = 15;
+        [Tooltip("Her seviyede gereken XP bu oranla artar (WaveManager'daki düşman güçlenmesiyle dengeli)")]
+        [SerializeField] private float xpGrowthPerLevel = 1.15f;
 
         public int Level { get; private set; } = 1;
         public int CurrentXp { get; private set; }

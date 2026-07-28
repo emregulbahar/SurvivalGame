@@ -19,4 +19,4 @@ MonoBehaviour:
   contactDamage: 10
   damageInterval: 1
   xpPickupPrefab: {fileID: 4364776648513797059, guid: 4844c1c0545dd284c9f43a9bb96e093f, type: 3}
-  xpReward: 5
+  xpReward: 2

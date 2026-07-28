@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcbff0366f5ce064bac73981a3777fda, type: 3}
+  m_Name: Ak
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalGame.Combat.WeaponData
+  weaponName: Weapon
+  icon: {fileID: 860910309584662230, guid: 7b41eec66556091469978030429356f5, type: 3}
+  rotationSheet: {fileID: 2800000, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  rotationFrames:
+  - {fileID: -6470460504253458178, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: 6623151957235123224, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: 2161284124966242572, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: 1646375367856145251, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: -6250598388044826599, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: -6045798420381719288, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: 3486365374980857469, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: -8897148225897683382, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  - {fileID: 8869209736485734012, guid: d0a833c8d6d93a546891a0d3c279e6e1, type: 3}
+  projectilePrefab: {fileID: -7322514580974822437, guid: f1619e815c90ae5438eacb9f52a7e7e3, type: 3}
+  fireRate: 1
+  range: 3
+  damage: 10
+  projectileSpeed: 7
+  muzzleOffset: 0.6
+  fireEffectPrefab: {fileID: 5813015563711799317, guid: 86aed17176b6a324b998cd68b5d898a0, type: 3}
+  fireSound: {fileID: 0}
+  fireVolume: 1
